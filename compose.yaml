@@ -1,0 +1,25 @@
+# CPDD collector: one long-lived container running serve.py (see README.md).
+#   cp .env.example .env && edit .env      (compose reads .env automatically)
+#   docker compose up -d --build           start (restarts automatically unless stopped)
+#   DATA_HOST_DIR=/some/dir docker compose up -d   put the results somewhere else
+# FIRST_SLOT / LAST_SLOT (YYYY-MM-DDTHH:MM, BRT) select the collection window; when unset or empty the
+# defaults in round_runner.py apply.
+services:
+  collector:
+    build: .
+    container_name: cpdd-collector
+    restart: unless-stopped
+    stop_grace_period: 100s   # a round in progress is allowed to finish (~1 min) on SIGTERM
+    environment:
+      TZ: America/Sao_Paulo
+      USER_AGENT_EMAIL: ${USER_AGENT_EMAIL:?copy .env.example to .env and set USER_AGENT_EMAIL}
+      FIRST_SLOT: ${FIRST_SLOT:-}
+      LAST_SLOT: ${LAST_SLOT:-}
+    volumes:
+      - ${DATA_HOST_DIR:-./data}:/app/data
+      - ./painel.json:/app/painel.json:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"

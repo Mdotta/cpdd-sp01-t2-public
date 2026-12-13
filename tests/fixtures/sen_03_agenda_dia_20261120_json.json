@@ -1,0 +1,11 @@
+{
+    "AgendaPlenario": {
+        "Metadados": {
+    "Versao": "18/11/2026 17:47:44",
+    "VersaoServico": "2",
+    "DataVersaoServico": "2019-10-15",
+ "DescricaoDataSet": "Retorna a Agenda do dia nos Plenários do Senado e Congresso."
+}
+
+    }
+}

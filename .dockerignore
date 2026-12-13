@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+data
+data_test
+tests
+__pycache__
+.pytest_cache
+.DS_Store
+README.md
+painel.py
+painel.json
+compose.yaml
+Dockerfile
+.dockerignore
